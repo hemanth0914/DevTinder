@@ -2,6 +2,8 @@ const express = require("express")
 
 const app = express()
 
+const { adminAuth } = require("./middlewares/auth")
+
 
 app.listen(3000, ()=>{
     console.log("Listening on port 3000....");
@@ -15,6 +17,7 @@ app.use("/test", (req, res, next)=>{
     res.send("Hello this is 2nd response")
 })
 
+app.use("/user", adminAuth)
 
 
 app.get("/user/:userId", (req, res) => {
